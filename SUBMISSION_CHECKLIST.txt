@@ -1,0 +1,7 @@
+Submit one Google Drive folder with authorized reviewer Viewer access by 2 December 2026.
+- GitHub repository link with completed source, reference files and setup README; grant reviewer access.
+- Finalized Acceptance.postman_collection.json with no secret values.
+- Technical_Implementation_Summary.pdf.
+- Completed Integration_Test_Log.csv, genuine Postman evidence and Delivery_Events.jsonl from your run.
+- COMPLETION_NOTE.txt with repository URL, test counts and limitations.
+Verify 17 cases, success-only delivery, no duplicate delivery, exact payload, safe environment variables and no exposed keys. Do not upload .env or credentials.

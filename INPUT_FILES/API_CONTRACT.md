@@ -1,0 +1,8 @@
+# API contract
+Incoming POST /events on 127.0.0.1:8766. Header X-Event-Key equals EVENT_KEY. Authenticate before processing. JSON object requires transaction_id (string), status (success/pending/failed), city (nonempty string), amount_inr (positive integer, not boolean). Malformed or missing/invalid fields: 400. Unauthorized: 401. Non-success: 202, no forwarding. Unknown ID: 404. For success, require all four values to match transaction_reference.json, else 422. Duplicate successfully delivered ID: 409.
+
+Forecast GET WEATHER_API_URL?city=<URL-encoded city>; X-API-Key from WEATHER_API_KEY. Response {"temperature_c":29,"condition":"Partly cloudy"}; require finite numeric temperature and nonempty condition. Forecast timeout (1 second): 504. Other upstream errors including invalid credentials, missing weather or malformed response: 502.
+
+POST NOTIFICATION_URL with Content-Type application/json and exact payload keys: transaction_id, status, city, amount_inr, weather (object with temperature_c and condition). Receiver returns HTTP 200 and {"status":"accepted","transaction_id":"TX-..."}. Only mark delivered on confirmed acceptance of matching ID. Receiver failure: 502 (timeout: 504). Successful middleware response: 200 JSON containing transaction_id and status delivered. All other responses JSON with concise status or error, no secrets.
+
+Duplicate protection must survive repeated requests within a running middleware session; use a set or local SQLite. Do not mark failed deliveries as delivered. For reproducibility run sequentially, fresh middleware process and empty Delivery_Events.jsonl. Do not change reference services to pass tests.

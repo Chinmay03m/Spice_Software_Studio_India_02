@@ -1,0 +1,166 @@
+[
+  {
+    "case_id": "AT-01",
+    "body": {
+      "transaction_id": "TX-001",
+      "status": "success",
+      "city": "Hyderabad",
+      "amount_inr": 1200
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-02",
+    "body": {
+      "transaction_id": "TX-001",
+      "status": "success",
+      "city": "Hyderabad",
+      "amount_inr": 1200
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-03",
+    "body": {
+      "transaction_id": "TX-002",
+      "status": "success",
+      "city": "Pune",
+      "amount_inr": 850
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-04",
+    "body": "{\"broken\":",
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-05",
+    "body": {
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1300
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-06",
+    "body": {
+      "transaction_id": "TX-003",
+      "status": "pending",
+      "city": "Delhi",
+      "amount_inr": 600
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-07",
+    "body": {
+      "transaction_id": "TX-009",
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1300
+    },
+    "auth": "invalid"
+  },
+  {
+    "case_id": "AT-08",
+    "body": {
+      "transaction_id": "TX-009",
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1300
+    },
+    "auth": "missing"
+  },
+  {
+    "case_id": "AT-09",
+    "body": {
+      "transaction_id": "TX-999",
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1300
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-10",
+    "body": {
+      "transaction_id": "TX-009",
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-11",
+    "body": {
+      "transaction_id": "TX-009",
+      "status": "success",
+      "city": "Pune",
+      "amount_inr": 1300
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-12",
+    "body": {
+      "transaction_id": "TX-004",
+      "status": "success",
+      "city": "Unknown",
+      "amount_inr": 900
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-13",
+    "body": {
+      "transaction_id": "TX-005",
+      "status": "success",
+      "city": "Timeout City",
+      "amount_inr": 450
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-14",
+    "body": {
+      "transaction_id": "TX-006",
+      "status": "success",
+      "city": "Unavailable City",
+      "amount_inr": 700
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-15",
+    "body": {
+      "transaction_id": "TX-007",
+      "status": "success",
+      "city": "Invalid City",
+      "amount_inr": 1000
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-16",
+    "body": {
+      "transaction_id": "TX-008",
+      "status": "success",
+      "city": "Chennai",
+      "amount_inr": 1100
+    },
+    "auth": "valid"
+  },
+  {
+    "case_id": "AT-17",
+    "body": {
+      "transaction_id": "TX-009",
+      "status": "success",
+      "city": "Mumbai",
+      "amount_inr": 1300
+    },
+    "auth": "valid"
+  }
+]

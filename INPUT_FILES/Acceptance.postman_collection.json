@@ -1,0 +1,643 @@
+{
+  "info": {
+    "name": "Spice Weather Middleware Acceptance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://127.0.0.1:8766"
+    },
+    {
+      "key": "EVENT_KEY",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "AT-01 Successful Hyderabad",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-001\", \"status\": \"success\", \"city\": \"Hyderabad\", \"amount_inr\": 1200}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-02 Duplicate Hyderabad",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-001\", \"status\": \"success\", \"city\": \"Hyderabad\", \"amount_inr\": 1200}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-03 Successful Pune",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-002\", \"status\": \"success\", \"city\": \"Pune\", \"amount_inr\": 850}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-04 Malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"broken\":",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-05 Missing transaction ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-06 Pending transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-003\", \"status\": \"pending\", \"city\": \"Delhi\", \"amount_inr\": 600}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 202\", function () { pm.response.to.have.status(202); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-07 Invalid event key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "incorrect-local-key"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-009\", \"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-08 Missing event key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-009\", \"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-09 Unknown transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-999\", \"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-10 Amount mismatch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-009\", \"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-11 City mismatch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-009\", \"status\": \"success\", \"city\": \"Pune\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-12 Unknown weather city",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-004\", \"status\": \"success\", \"city\": \"Unknown\", \"amount_inr\": 900}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 502\", function () { pm.response.to.have.status(502); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-13 Weather timeout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-005\", \"status\": \"success\", \"city\": \"Timeout City\", \"amount_inr\": 450}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 504\", function () { pm.response.to.have.status(504); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-14 Weather unavailable",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-006\", \"status\": \"success\", \"city\": \"Unavailable City\", \"amount_inr\": 700}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 502\", function () { pm.response.to.have.status(502); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-15 Invalid weather response",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-007\", \"status\": \"success\", \"city\": \"Invalid City\", \"amount_inr\": 1000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 502\", function () { pm.response.to.have.status(502); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-16 Receiver failure",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-008\", \"status\": \"success\", \"city\": \"Chennai\", \"amount_inr\": 1100}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 502\", function () { pm.response.to.have.status(502); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AT-17 Successful Mumbai",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Event-Key",
+            "value": "{{EVENT_KEY}}"
+          }
+        ],
+        "url": "{{BASE_URL}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"transaction_id\": \"TX-009\", \"status\": \"success\", \"city\": \"Mumbai\", \"amount_inr\": 1300}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

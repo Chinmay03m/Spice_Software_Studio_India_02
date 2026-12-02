@@ -1,0 +1,7 @@
+Spice Software Studio India | Weather notification middleware
+Job ID: z2m7mWKJHB6qC8S8O7bE | ₹799 | 1 business day | Due 2 December 2026
+1. Review INPUT_FILES/API_CONTRACT.md, TECHNICAL_SPECIFICATION.md, transaction_reference.json, event_fixtures.json and weather_scenarios.json.
+2. Follow INPUT_FILES/SETUP.txt to launch local_services.py and middleware.py; configure environment variables and verify health endpoints.
+3. Complete middleware.py: authenticate, validate, reconcile successful events, retrieve forecast, transform JSON and deliver notifications. Implement duplicate protection, timeouts and safe error logging.
+4. Import Acceptance.postman_collection.json, execute all 17 scenarios in order and verify actual delivery receipts. Complete Integration_Test_Log.csv with UTC timestamps and evidence. Check incorrect weather credentials separately as specified.
+5. Prepare Technical_Implementation_Summary.pdf and submit the completed source via GitHub with sanitized configuration, finalized Postman collection, actual test log, delivery evidence and completion note. See SUBMISSION_CHECKLIST.txt.

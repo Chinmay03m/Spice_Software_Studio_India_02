@@ -1,0 +1,22 @@
+{
+  "Hyderabad": {
+    "temperature_c": 29,
+    "condition": "Partly cloudy"
+  },
+  "Pune": {
+    "temperature_c": 24,
+    "condition": "Clear"
+  },
+  "Chennai": {
+    "temperature_c": 31,
+    "condition": "Cloudy"
+  },
+  "Mumbai": {
+    "temperature_c": 28,
+    "condition": "Rain"
+  },
+  "Kolkata": {
+    "temperature_c": 26,
+    "condition": "Clear"
+  }
+}

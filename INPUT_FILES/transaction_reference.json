@@ -1,0 +1,62 @@
+[
+  {
+    "transaction_id": "TX-001",
+    "status": "success",
+    "city": "Hyderabad",
+    "amount_inr": 1200
+  },
+  {
+    "transaction_id": "TX-002",
+    "status": "success",
+    "city": "Pune",
+    "amount_inr": 850
+  },
+  {
+    "transaction_id": "TX-003",
+    "status": "pending",
+    "city": "Delhi",
+    "amount_inr": 600
+  },
+  {
+    "transaction_id": "TX-004",
+    "status": "success",
+    "city": "Unknown",
+    "amount_inr": 900
+  },
+  {
+    "transaction_id": "TX-005",
+    "status": "success",
+    "city": "Timeout City",
+    "amount_inr": 450
+  },
+  {
+    "transaction_id": "TX-006",
+    "status": "success",
+    "city": "Unavailable City",
+    "amount_inr": 700
+  },
+  {
+    "transaction_id": "TX-007",
+    "status": "success",
+    "city": "Invalid City",
+    "amount_inr": 1000
+  },
+  {
+    "transaction_id": "TX-008",
+    "status": "success",
+    "city": "Chennai",
+    "amount_inr": 1100
+  },
+  {
+    "transaction_id": "TX-009",
+    "status": "success",
+    "city": "Mumbai",
+    "amount_inr": 1300
+  },
+  {
+    "transaction_id": "TX-010",
+    "status": "success",
+    "city": "Kolkata",
+    "amount_inr": 500
+  }
+]

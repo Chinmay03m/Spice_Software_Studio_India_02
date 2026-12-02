@@ -1,0 +1,6 @@
+# Technical specification
+Python 3.9+, standard library only. Keep reference fixtures unchanged. Implement modular functions for validation, reconciliation, weather retrieval and delivery. Use environment variables, bounded urllib request timeouts (1 second), try/except and UTC logging without secrets. No external services. Reject non-object JSON. Use constant-time comparison for event keys. Do not log request headers or credentials.
+
+Run the 17 acceptance requests in order; compare HTTP status and receiver event count. Expected successful batch deliveries: one for each distinct successful accepted transaction; failed or duplicate cases must add none. Record actual timestamps and results rather than copying expectations. Separately verify weather authorization with incorrect X-API-Key directly on forecast service (401), and document middleware behavior if WEATHER_API_KEY is wrong (502). Restore correct environment after this diagnostic. Record actual outcomes in the implementation summary.
+
+PDF summary: architecture, environment variable names (no values), payload structure, error handling, duplicate strategy, test totals and limitations. Include genuine Postman evidence and receiver receipts.
